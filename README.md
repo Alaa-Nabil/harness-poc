@@ -4,7 +4,7 @@ Shared-expense settlement: enter a group and expenses (equal, weighted or exact 
 and the shortest list of payments that settles everyone, exact to the cent. Python 3 standard library only; plain
 HTML/CSS/JS page; nothing is stored.
 
-**Live URL:** _to be filled in after deploy_ (free plan: sleeps when idle, the first load can take about a minute)
+**Live URL:** https://splitfair-demo-2.onrender.com (free plan: sleeps when idle, the first load can take about a minute)
 
 ## Run
 ```
