@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Calculator</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f2f4f8; display: flex; justify-content: center; padding: 2rem 1rem; margin: 0; }
+  main { background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.1); width: 100%; max-width: 360px; }
+  h1 { margin-top: 0; font-size: 1.4rem; }
+  label { display: block; margin: .8rem 0 .2rem; font-weight: 600; }
+  input { width: 100%; padding: .5rem; font-size: 1rem; box-sizing: border-box; border: 1px solid #bbb; border-radius: 6px; }
+  .out { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid #ddd; }
+  .out p { display: flex; justify-content: space-between; margin: .4rem 0; font-size: 1.1rem; }
+  #error { color: #b00020; min-height: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tip Calculator</h1>
+  <label for="bill">Bill amount</label>
+  <input id="bill" type="number" min="0" step="0.01" value="50">
+  <label for="tip">Tip percent</label>
+  <input id="tip" type="number" min="0" step="1" value="15">
+  <label for="people">Number of people</label>
+  <input id="people" type="number" min="1" step="1" value="1">
+  <p id="error"></p>
+  <div class="out">
+    <p><span>Tip per person</span><strong id="tipPer">$0.00</strong></p>
+    <p><span>Total per person</span><strong id="totalPer">$0.00</strong></p>
+  </div>
+</main>
+<script>
+// tip = bill * percent / 100; both values are split evenly across people.
+function calculateTip(bill, tipPercent, people) {
+  if (!(bill >= 0) || !(tipPercent >= 0) || !(people >= 1)) return null;
+  const tip = bill * tipPercent / 100;
+  return { tipPerPerson: tip / people, totalPerPerson: (bill + tip) / people };
+}
+
+function update() {
+  const r = calculateTip(
+    parseFloat(document.getElementById('bill').value),
+    parseFloat(document.getElementById('tip').value),
+    parseInt(document.getElementById('people').value, 10));
+  document.getElementById('error').textContent = r ? '' : 'Enter a bill ≥ 0, tip ≥ 0 and at least 1 person.';
+  if (!r) return;
+  document.getElementById('tipPer').textContent = '$' + r.tipPerPerson.toFixed(2);
+  document.getElementById('totalPer').textContent = '$' + r.totalPerPerson.toFixed(2);
+}
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
