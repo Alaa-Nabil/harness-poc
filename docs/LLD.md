@@ -123,11 +123,12 @@ Errors: `400 {"errors": [{"path": "cycle", "message": "cycle must look like YYYY
 |---|---|---|
 | `GET /healthz` | – | `{"status": "ok"}` |
 | `GET /api/sample` | – | `{"account": Account, "as_of": "2026-11-20", "selected_line": "0700 555 0101", "currency": "€"}` |
+| `GET /api/catalog` | – | `{plans: [{id, name, monthly_fee, data_mb, minutes, sms}], addons: [{id, name, price, gives}], max_per_cycle, fair_use_mb}` (the page draws plan and add-on cards from it) |
 | `POST /api/bill` | `{account, line?, cycle, as_of?}` | line bill (below) or account bill `{cycle, lines: [bill], subtotal, vat, total}` |
 | `POST /api/overview` | `{account, line, as_of}` | overview (below) |
 | `POST /api/advisor` | `{account, line, as_of}` | advisor (below) |
 | `POST /api/usage` | `{account, line, cycle, as_of}` | `{cycle, cycles: [..], records: [{timestamp,type,zone,quantity,counted,charge}], note}` |
-| `POST /api/usage/import/preview` | `{account, csv}` | `{valid, valid_rows, duplicates, duplicate_rows, errors: [{row, message}], records}` |
+| `POST /api/usage/import/preview` | `{account, csv}` | `{valid, valid_rows, duplicates, duplicate_rows, errors: [{row, message}]}` (the import call re-parses the same CSV, so the preview carries no records) |
 | `POST /api/usage/import` | `{account, csv}` | preview fields + `{imported, account}` |
 | `POST /api/addon/add` | `{account, line, addon, cycle}` | `{account}` |
 | `POST /api/addon/remove` | `{account, line, addon, cycle, as_of}` | `{account}` |

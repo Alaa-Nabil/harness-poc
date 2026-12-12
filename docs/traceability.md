@@ -41,7 +41,7 @@ Features are in `features/`; every scenario carries the IDs it covers as tags. `
 | AC-9.1 | localStorage, server stores nothing | 09 (stateless), 10 (source), 04, 08 | M2 |
 | AC-9.2 | Load sample data selects Sam | 09, 10 | M2 one-click load |
 | REQ-10 | API | 09 | – |
-| AC-10.1 | `/api/sample`, `/healthz` | 09 | – |
+| AC-10.1 | `/api/sample`, `/healthz` (also `/api/catalog`) | 09 | – |
 | AC-10.2 | `/api/bill` | 09 | – |
 | AC-10.3 | `/api/overview` | 09 | – |
 | AC-10.4 | `/api/advisor` | 09 | – |
