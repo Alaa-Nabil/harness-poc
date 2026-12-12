@@ -1,0 +1,102 @@
+"""Generate docs/traceability.md from docs/requirements.md (the IDs) and features/*.feature (the tags).
+
+Run from the project root:  python tools/traceability.py
+Manual checks that no automated scenario can cover are listed in MANUAL below, with a reason.
+"""
+import re
+import sys
+from collections import OrderedDict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tests"))
+from gherkin_lite import parse  # noqa: E402
+
+# id -> (why it is not (fully) automated, how it is checked instead)
+MANUAL = OrderedDict([
+    ("AC-1.3", "Edit / duplicate / delete / undo toast are page interactions (no browser available). "
+               "Check M-3, M-4. Sorting, search, filters, paging and totals are automated."),
+    ("AC-8.1", "localStorage needs a browser. Check M-9: add a transaction, reload, it is still there; "
+               "DevTools > Network shows only calls to /api/*."),
+    ("AC-8.3", "Backup / restore buttons need a browser. Check M-10: export JSON, reset, restore, compare numbers. "
+               "The exact JSON round trip of the data model is automated."),
+    ("AC-10.1", "Keyboard use and visible focus need a browser. Check M-12. The labels and the :focus-visible rule are smoke-checked."),
+    ("AC-10.2", "Check M-13: each chart has a visually hidden table (inspect the DOM). Presence of the markup is smoke-checked."),
+    ("AC-10.3", "Check M-14: narrow the window under 768 px; the media query is smoke-checked."),
+    ("AC-10.4", "Check M-15: switch light / dark / system. The CSS and JS hooks are smoke-checked."),
+    ("NFR-3", "Browser timing. Check M-16 with the sample data plus 1,000 generated rows: the dashboard re-renders at once."),
+    ("NFR-4", "Meta requirement: this table; all scenarios must pass before deployment."),
+    ("NFR-7", "Documentation. Check that README.md has run, test and curl sections."),
+])
+
+MANUAL_CHECKS = """\
+| ID | Manual check (browser, 1440 x 900 and 390 px wide) |
+|---|---|
+| M-1 | Layout and design (4.1): sidebar collapses to icons, becomes a bottom tab bar under 768 px; cards, colours, tabular right-aligned amounts, "+" green and "−" red. |
+| M-2 | Dashboard (4.2): KPI cards with "vs October" change, donut with centre total and legend, hover / focus tooltip, click on a slice opens the filtered list, 6-month bars, budget bars, alerts, goal rings, last 5 transactions. |
+| M-3 | Transactions page (4.3): add via modal (field errors under the fields, Esc closes, focus is trapped), edit, duplicate, delete shows an "Undo" toast for 4 s. |
+| M-4 | Bulk select: "Delete selected" and "Change category" work; the footer totals follow the filter. |
+| M-5 | Budgets (4.4): inline limit edit (Transport to 200.00 removes its alert), "Copy last month's budgets", totals. |
+| M-6 | Goals (4.5): add, edit, "Add money" increases only "saved". |
+| M-7 | Import / Export (4.6): drop the CSV of section 8, see 2 valid / 1 duplicate / 2 errors, "Import 2 rows"; CSV export of month and of all months; JSON backup; restore asks for confirmation. |
+| M-8 | Settings (4.7): currency symbol, first weekday, custom categories (add, rename, delete only when unused), "Load sample data", "Reset all data" requires typing RESET. |
+| M-9 | Persistence: reload keeps data; nothing is sent except /api calls. |
+| M-10 | JSON backup and restore give identical numbers. |
+| M-11 | Toasts after add, edit, delete, import and settings changes (bottom right, 4 s); empty states with call to action. |
+| M-12 | Keyboard only: every action reachable, focus ring visible, every field has a label. |
+| M-13 | Chart text alternatives: hidden tables exist for the donut, the bars and the goal rings. |
+| M-14 | Responsive: at 390 px cards are one column, tables scroll horizontally, bottom tab bar visible. |
+| M-15 | Theme: light, dark, system follows the OS preference; contrast stays readable in both. |
+| M-16 | Speed: dashboard updates immediately after a change. |
+"""
+
+
+def ids_from_requirements(text):
+    out = OrderedDict()
+    for line in text.splitlines():
+        for pat in (r"^### (REQ-\d+)", r"^- (AC-\d+\.\d+)", r"^\| (BR-\d+) \|", r"^\| (NFR-\d+) \|"):
+            m = re.match(pat, line)
+            if m:
+                out[m.group(1)] = line.strip("-#| ").split("|")[0][:90]
+    return out
+
+
+def main():
+    ids = ids_from_requirements((ROOT / "docs" / "requirements.md").read_text(encoding="utf-8"))
+    cover = {i: [] for i in ids}
+    seen, total = set(), 0
+    for f in sorted((ROOT / "features").glob("*.feature")):
+        for sc in parse(f):
+            key = (sc["file"], sc["line"])
+            if key in seen:
+                continue
+            seen.add(key)
+            total += 1
+            for t in sc["tags"]:
+                t = t.lstrip("@")
+                if t in cover and sc["name"] not in cover[t]:
+                    cover[t].append(f"{f.stem}: {sc['name']}")
+    lines = ["# Traceability", "",
+             "Generated by `python tools/traceability.py` from the tags in `features/*.feature`.",
+             f"{total} scenarios (outline rows expand to more test cases).", "",
+             "| ID | Requirement | Automated scenarios | Manual check / reason |", "|---|---|---|---|"]
+    uncovered = []
+    for i, title in ids.items():
+        sc = cover[i]
+        man = MANUAL.get(i, "")
+        if not sc and not man:
+            if i.startswith("REQ-") or i.startswith("AC-") or i.startswith("BR-") or i.startswith("NFR-"):
+                uncovered.append(i)
+        lines.append(f"| {i} | {title.replace('|', '/')} | {'<br>'.join(sc) or '—'} | {man or '—'} |")
+    lines += ["", "## Manual checks", "", MANUAL_CHECKS, "",
+              "Visual design (4.1), the modals' focus trap, the charts' tooltips and the responsive layout are covered only by the "
+              "manual checks above (NFR-4 allows this for visual design, focus trap and responsive layout).", ""]
+    covered = sum(1 for i in ids if cover[i] or i in MANUAL)
+    lines.append(f"Coverage: {covered} of {len(ids)} IDs have an automated scenario or a manual check; "
+                 f"{sum(1 for i in ids if cover[i])} have an automated scenario.")
+    (ROOT / "docs" / "traceability.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{total} scenarios, {len(ids)} ids, uncovered: {uncovered or 'none'}")
+
+
+if __name__ == "__main__":
+    main()
