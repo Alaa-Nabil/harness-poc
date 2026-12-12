@@ -4,7 +4,7 @@ A fictional operator's self-care web app: usage dashboard per line, itemised bil
 and a plan advisor. Python 3 standard library on the server, plain HTML/CSS/JS in the page. All names and numbers are
 sample data; nothing here is a real operator service.
 
-Live URL: see the delivery report (a free Render service sleeps when idle; the first request can take about a minute).
+Live URL: https://mytelco-selfcare-aacb0bc3.onrender.com (a free Render service sleeps when idle; the first request can take about a minute).
 
 ## Run
 
