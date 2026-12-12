@@ -13,7 +13,7 @@ Feature: Use it in the browser
     And the page contains "Settle up"
     And the page contains "Load example"
     And the page contains "Remove"
-    And the page has sections "group", "expense-form", "expenses", "result"
+    And the page has sections "group, expense-form, expenses, result"
 
   @AC-6.1
   Scenario: The expense form offers the three split types

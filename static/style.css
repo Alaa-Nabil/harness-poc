@@ -1,0 +1,23 @@
+body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 46rem; padding: 1rem; color: #1b1b1b; line-height: 1.4; }
+header, section { margin-bottom: 1.5rem; }
+h1 { margin-bottom: .2rem; }
+label { display: block; font-weight: 600; margin: .6rem 0 .2rem; }
+input[type=text], select, textarea { width: 100%; box-sizing: border-box; padding: .45rem; font: inherit; border: 1px solid #666; border-radius: 4px; }
+button { font: inherit; padding: .5rem .9rem; border: 1px solid #14467a; background: #1b5fa8; color: #fff; border-radius: 4px; cursor: pointer; }
+button.secondary { background: #fff; color: #14467a; }
+:focus-visible { outline: 3px solid #f5a000; outline-offset: 2px; }
+fieldset { margin: .8rem 0; border: 1px solid #999; border-radius: 4px; }
+.prow { display: flex; gap: .8rem; align-items: center; margin: .3rem 0; }
+.prow label { display: inline; font-weight: 400; margin: 0; }
+.prow .pname { flex: 1; }
+.prow input[type=text] { width: 7rem; }
+.error { color: #a40000; margin: .2rem 0; min-height: 0; }
+.error:empty { display: none; }
+#expense-list { padding-left: 1.4rem; }
+#expense-list li { margin-bottom: .6rem; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+th, td { border-bottom: 1px solid #ccc; padding: .3rem .5rem; text-align: left; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pos { color: #0a6b2a; } .neg { color: #a40000; }
+.sr { position: absolute; left: -9999px; }
+.settled { font-weight: 700; color: #0a6b2a; }

@@ -138,7 +138,7 @@ Message: no payments → "Everyone is settled"; 1 → "1 payment settles the gro
 
 A negative share does not match the regex, so it gets "Share must be a number like 12.50". (Assumption A4 revised: zero exact shares are allowed.)
 Errors for names in `weights`/`shares` objects use the path `...weights.NAME` with the name as the person typed it; unknown name → ""NAME" is not in the group". If group is invalid, name-based checks for expenses are skipped (no cascade of "not in the group").
-Server: invalid JSON → 400 `path ""` "Body is not valid JSON"; body > 102400 bytes → 413 (decided from `Content-Length`, before reading); missing/invalid Content-Length → 411/400.
+Server: invalid JSON → 400 `path ""` "Body is not valid JSON"; body > 102400 bytes → 413 (decided from `Content-Length`; at most 1 MB is drained and discarded so the client reliably receives the answer, then the connection is closed); missing/invalid Content-Length → 411/400.
 
 ## 8. Non-functional design
 - Performance: O(E·P + P²) pure Python; 20×200 runs in a few ms. `ThreadingHTTPServer` so slow clients don't block.

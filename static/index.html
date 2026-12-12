@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitFair: settle shared expenses</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>SplitFair</h1>
+  <p>Enter the group and the expenses, then settle up with the fewest payments, exact to the cent.</p>
+  <button type="button" id="load-example">Load example</button>
+</header>
+<main>
+  <section id="group" aria-labelledby="h-group">
+    <h2 id="h-group">1. Group</h2>
+    <label for="group-names">People, one name per line (2 to 20 names, up to 30 characters each)</label>
+    <textarea id="group-names" rows="5" aria-describedby="err-group"></textarea>
+    <p class="error" id="err-group" role="alert"></p>
+  </section>
+
+  <section id="expense-form" aria-labelledby="h-form">
+    <h2 id="h-form">2. Add an expense</h2>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="description">Description (1 to 60 characters)</label>
+        <input id="description" type="text" maxlength="200" aria-describedby="err-description">
+        <p class="error" id="err-description" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="amount">Amount (up to 2 decimals, e.g. 12.50)</label>
+        <input id="amount" type="text" inputmode="decimal" autocomplete="off" aria-describedby="err-amount">
+        <p class="error" id="err-amount" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="payer">Paid by</label>
+        <select id="payer" aria-describedby="err-payer"></select>
+        <p class="error" id="err-payer" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="split-type">Split</label>
+        <select id="split-type">
+          <option value="equal">equal</option>
+          <option value="weights">weights</option>
+          <option value="exact">exact</option>
+        </select>
+      </div>
+      <fieldset id="participants" aria-describedby="err-split">
+        <legend id="participants-legend">Shared between</legend>
+        <div id="participant-rows"></div>
+        <p class="error" id="err-split" role="alert"></p>
+      </fieldset>
+      <button type="submit" id="add-expense">Add expense</button>
+    </form>
+  </section>
+
+  <section id="expenses" aria-labelledby="h-exp">
+    <h2 id="h-exp">3. Expenses</h2>
+    <p id="no-expenses">No expenses yet.</p>
+    <ol id="expense-list"></ol>
+    <button type="button" id="settle">Settle up</button>
+  </section>
+
+  <section id="result" aria-labelledby="h-res" aria-live="polite">
+    <h2 id="h-res">4. Result</h2>
+    <p class="error" id="err-result" role="alert"></p>
+    <div id="result-body"></div>
+  </section>
+</main>
+<footer><p>Nothing is stored: your data stays in this page and is only sent to compute the result.</p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
