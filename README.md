@@ -4,8 +4,8 @@ A single-page web app to record income and expenses, set monthly budgets, track 
 went. Python 3 standard library on the server, plain HTML/CSS/JavaScript in the browser (charts are inline SVG, no
 external libraries, fonts or CDNs). Your data stays in the browser (`localStorage`); the server is stateless and stores nothing.
 
-**Live URL:** _(filled in after deployment, see the delivery report; a free Render service sleeps when idle and needs
-about a minute to wake up)_
+**Live URL:** https://spendwise-demo-1.onrender.com (a free Render service sleeps when idle; open it a minute before
+a demo so it can wake up)
 
 ## Run
 
