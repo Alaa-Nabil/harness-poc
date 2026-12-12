@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTelco Self-care</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/overview" aria-label="MyTelco, go to overview">
+      <svg class="logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="18.5" fill="#E60000" stroke="#fff" stroke-width="3"/>
+        <rect x="10" y="22" width="4.5" height="8" rx="1.2" fill="#fff"/>
+        <rect x="17.75" y="16" width="4.5" height="14" rx="1.2" fill="#fff"/>
+        <rect x="25.5" y="9" width="4.5" height="21" rx="1.2" fill="#fff"/>
+      </svg>
+      <span class="brand-name">MyTelco</span>
+    </a>
+    <div class="topbar-tools">
+      <div class="switcher">
+        <label for="line-select">Line</label>
+        <select id="line-select"></select>
+      </div>
+      <a class="asof" id="asof" href="#/settings"></a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 16V5a7 7 0 010 14z"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <a href="#/overview" data-page="overview">Overview</a>
+    <a href="#/usage" data-page="usage">Usage</a>
+    <a href="#/bills" data-page="bills">Bills</a>
+    <a href="#/addons" data-page="addons">Add-ons</a>
+    <a href="#/plans" data-page="plans">Plans</a>
+    <a href="#/settings" data-page="settings">Settings</a>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer">Sample app with fictional data. Not a real operator service.</footer>
+  <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <script src="static/app.js"></script>
+</body>
+</html>

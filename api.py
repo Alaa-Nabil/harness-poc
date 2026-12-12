@@ -118,7 +118,15 @@ def plan_change(body):
 POST = {"/api/bill": bill, "/api/overview": overview, "/api/advisor": advisor, "/api/usage": usage,
         "/api/usage/import/preview": import_preview, "/api/usage/import": import_usage,
         "/api/addon/add": addon_add, "/api/addon/remove": addon_remove, "/api/plan/change": plan_change}
-GET = {"/api/sample": sample, "/healthz": lambda _b=None: {"status": "ok"}}
+def catalog(_body=None):
+    return {"plans": [{"id": k, "name": p["name"], "monthly_fee": engine.money(p["fee"]), "data_mb": p["data"],
+                       "minutes": p["minutes"], "sms": p["sms"]} for k, p in PLANS.items()],
+            "addons": [{"id": k, "name": a["name"], "price": engine.money(a["price"]), "gives": a["gives"]}
+                       for k, a in ADDONS.items()],
+            "max_per_cycle": engine.MAX_ADDON_PER_CYCLE, "fair_use_mb": engine.FAIR_USE_MB}
+
+
+GET = {"/api/sample": sample, "/api/catalog": catalog, "/healthz": lambda _b=None: {"status": "ok"}}
 
 
 def dispatch(path, body=None, method="POST"):

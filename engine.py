@@ -10,9 +10,10 @@ PLANS = {
     "max": {"name": "Max Unlimited", "fee": 3500, "data": None, "minutes": None, "sms": None},
 }
 ADDONS = {
-    "data_boost": {"name": "Data Boost 10 GB", "price": 800, "data": 10240, "noun": "data"},
-    "talk_500": {"name": "Talk 500", "price": 500, "minutes": 500, "noun": "minute"},
-    "world_pass": {"name": "World Pass", "price": 1500, "z2_data": 1024, "z2_minutes": 30, "noun": "roaming"},
+    "data_boost": {"name": "Data Boost 10 GB", "price": 800, "data": 10240, "noun": "data", "gives": "+10 GB data (10,240 MB)"},
+    "talk_500": {"name": "Talk 500", "price": 500, "minutes": 500, "noun": "minute", "gives": "+500 minutes"},
+    "world_pass": {"name": "World Pass", "price": 1500, "z2_data": 1024, "z2_minutes": 30, "noun": "roaming",
+                   "gives": "Zone 2: 1,024 MB data and 30 minutes, used before zone 2 charges apply"},
 }
 FAIR_USE_MB = 204800
 MAX_ADDON_PER_CYCLE = 3

@@ -27,6 +27,16 @@ Feature: JSON API
     And the result "as_of" is "2026-11-20"
     And the result "selected_line" is "0700 555 0101"
 
+  @REQ-10 @BR-5
+  Scenario: The catalog lists plans and add-ons for the page
+    When I GET "/api/catalog"
+    Then the request succeeds
+    And the result "plans" has 3 items
+    And the result "plans[1].monthly_fee" is "20.00"
+    And the result "addons[0].name" is "Data Boost 10 GB"
+    And the result "addons[2].price" is "15.00"
+    And the result "max_per_cycle" is "3"
+
   @AC-10.2
   Scenario: Bill of one line
     When I POST "/api/bill" with body:

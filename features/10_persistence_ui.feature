@@ -14,7 +14,7 @@ Feature: Persistence, sample data and page structure
   Scenario: Load sample data fills the account and selects Sam
     Then the file "static/app.js" contains "/api/sample"
     And the file "static/app.js" contains "selected_line"
-    And the file "static/index.html" contains "Load sample data"
+    And the file "static/app.js" contains "Load sample data"
 
   @AC-9.2
   Scenario: The sample account has no add-ons and the as-of date 2026-11-20
