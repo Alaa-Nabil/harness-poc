@@ -81,8 +81,8 @@ sequenceDiagram
 | `spendwise/csvio.py` | `preview_import(csv_text, existing, categories)`, `export_csv(transactions)`. |
 | `spendwise/sample.py` | `sample_dataset()` (section 8 of the requirements). |
 | `static/index.html`, `static/style.css`, `static/app.js` | The single-page app. |
-| `tests/gherkin_lite.py`, `tests/steps/*.py`, `tests/test_units.py` | Acceptance steps and unit tests. |
-| `tools/traceability.py` | Generates `docs/traceability.md` from the feature tags. |
+| `tests/gherkin_lite.py`, `tests/steps/*.py`, `tests/world.py`, `tests/test_units.py` | Gherkin runner, step definitions, shared test helpers, unit tests. |
+| `tools/traceability.py`, `tools/jscheck.py` | Generate `docs/traceability.md` from the feature tags; bracket sanity check for `app.js` (no Node available). |
 
 ## 4. Data model
 
@@ -236,8 +236,8 @@ Dataset validation collects all errors (path = JSON path with list indices) and 
 ## 9. Test design
 
 - **Acceptance (Gherkin):** `python tests/gherkin_lite.py features tests/steps`. Steps in `tests/steps/`:
-  `common_steps.py` (world: empty app / sample data, report assertions, validation), `import_steps.py` (CSV),
-  `list_steps.py`, `http_steps.py` (real server on a free port in a thread; GET/POST helpers, JSON path assertions, timing).
+  `common_steps.py` (world: empty app / sample data, report assertions, validation, rules, sample), `import_list_steps.py` (CSV and
+  transaction list), `http_steps.py` (real server on a free port in a thread; GET/POST helpers, JSON path assertions, timing).
   Domain-level steps import `spendwise.*` directly. HTTP-level steps use `urllib`.
 - **Unit tests:** `python -m unittest discover tests` (`tests/test_units.py`): `round_div` ties and signs, `parse_cents` edge cases,
   `add_months`, `last_day` leap years, `fmt_cents` negatives, CSV quoting, rule split, no `float` in the money modules.
