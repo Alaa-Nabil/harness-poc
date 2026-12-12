@@ -194,7 +194,20 @@ Feature: Itemised bill
       | cycle   | change     | first | second | total |
       | 2026-10 | 2026-10-21 | 6.45  | 7.10   | 16.26 |
       | 2026-02 | 2026-02-15 | 5.00  | 10.00  | 18.00 |
-      | 2028-02 | 2028-02-20 | 6.55  | 6.90   | 16.14 |
+
+  @BR-4 @BR-8
+  Scenario: Pro-rating in a leap-year February (29 days) with the loyalty discount
+    Given an account with a line "Test" on plan "Start 5" active since "2026-01-01"
+    And the line "Test" moved to plan "Plus 20" on "2028-02-20"
+    When I request the bill of "Test" for cycle "2028-02"
+    Then the result "lines[*].amount" is the list:
+      | value |
+      | 6.55  |
+      | 6.90  |
+      | -1.35 |
+    And the result "subtotal" is "12.10"
+    And the result "vat" is "2.42"
+    And the result "total" is "14.52"
 
   @BR-4
   Scenario: A change on the first day of the cycle leaves only the new plan fee
